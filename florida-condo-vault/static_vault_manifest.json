@@ -1,0 +1,356 @@
+{
+  "encryptionSpec": {
+    "cipher": "AES-256-GCM (96-bit IV, 128-bit Auth Tag)",
+    "keyWrapping": "PBKDF2-HMAC-SHA256 (210,000 iterations) -> 256-bit KEK -> AES-256-GCM Wrapped Association DEK",
+    "zeroKnowledgeGuarantee": "Server stores only ciphertext (.enc) and encrypted metadata; platform host cannot read contents without authenticating into an explicitly granted Key Envelope."
+  },
+  "associations": [
+    {
+      "id": "perdido-bay-breeze",
+      "name": "Perdido Bay Breeze Condominium Association, Inc.",
+      "city": "Perdido Key / Pensacola, FL 32507",
+      "county": "Escambia County",
+      "unitCount": 48,
+      "managementMode": "SELF_SERVICE_BOARD",
+      "managementLabel": "Self-Managed Condo Board (48 Units)",
+      "camFirm": null,
+      "planMonthlyUsd": 49
+    },
+    {
+      "id": "santa-rosa-towers",
+      "name": "Santa Rosa Sound Towers Condominium, Inc.",
+      "city": "Pensacola Beach, FL 32561",
+      "county": "Escambia County",
+      "unitCount": 84,
+      "managementMode": "CAM_ADMINISTERED",
+      "managementLabel": "CAM-Administered via Gulf Coast Community Management LLC (84 Units)",
+      "camFirm": "Gulf Coast Community Management LLC (CAM Lic #CAB-9941)",
+      "planMonthlyUsd": 35
+    }
+  ],
+  "users": [
+    {
+      "id": "usr-board-1",
+      "email": "president@perdidobaybreeze.org",
+      "name": "Margaret Holloway (Board Secretary/Admin)",
+      "role": "BOARD_ADMIN",
+      "unitNumber": "Unit 304",
+      "assocIds": [
+        "perdido-bay-breeze"
+      ],
+      "kdf": {
+        "algorithm": "PBKDF2-HMAC-SHA256",
+        "iterations": 210000,
+        "saltBase64": "53ltPD0LAnqcS6h2N2tGHQ=="
+      },
+      "serverAuthVerifierHex": "1cc426ab620a5112a64879ee5aa49f8e918a74fee3de1c4720f4ed95deb6bd03",
+      "keyEnvelopes": {
+        "perdido-bay-breeze": "hkVM/MxbFFSmeuodl541kaf4YwbMWDhaeF45UuCqVMmLOgweSnm8rE1KG3sgqKLEg6wFXwkt83kc2/M9"
+      }
+    },
+    {
+      "id": "usr-cam-1",
+      "email": "dana.mercer@gulfcoastcam.com",
+      "name": "Dana Mercer, LCAM (Property Manager — 2 Condos)",
+      "role": "CAM_ADMIN",
+      "unitNumber": "Licensed CAM #CAB-9941",
+      "assocIds": [
+        "perdido-bay-breeze",
+        "santa-rosa-towers"
+      ],
+      "kdf": {
+        "algorithm": "PBKDF2-HMAC-SHA256",
+        "iterations": 210000,
+        "saltBase64": "2/yrj0B/mxhRfNT+sM01rg=="
+      },
+      "serverAuthVerifierHex": "9983283f1f11d6aa24211f19521962976e63acb5a5e155bb0625cffe2a5bde5f",
+      "keyEnvelopes": {
+        "perdido-bay-breeze": "h6DUhPXtAFNDhKhvIJ29EMRbShUNledjro/BhcA9anz9DqZ+YOe4Q4DBIZvikFfzA4FT7+cCDYMCRX1d",
+        "santa-rosa-towers": "SOX6IEyeFVaLDeSFTkM14+BXvlU62WwFZ2k/NQ6OXH3F8PIOxUzES13Kz2Pfexyv4QC5Cszwrfn22iAw"
+      }
+    },
+    {
+      "id": "usr-clerk-1",
+      "email": "michael.brunet@gmail.com",
+      "name": "Michael Brunet (Managed Document Clerk Admin)",
+      "role": "CLERK_ADMIN",
+      "unitNumber": "Portal IT Administrator",
+      "assocIds": [
+        "perdido-bay-breeze",
+        "santa-rosa-towers"
+      ],
+      "kdf": {
+        "algorithm": "PBKDF2-HMAC-SHA256",
+        "iterations": 210000,
+        "saltBase64": "ACCTAKN6ewD1uhalsZxxdw=="
+      },
+      "serverAuthVerifierHex": "fbcc049b2a016b870d95edb405952ee512a8d500cdc4204f14806a0f7b6628d4",
+      "keyEnvelopes": {
+        "perdido-bay-breeze": "kfq+o2IrIF4q5ftVLDnHit+w4Fx9ewp8YCGdfoU4Bj7/PBCr4sbxslq+2ChgJc/YVx39X3+W+pS1QJkn"
+      }
+    },
+    {
+      "id": "usr-owner-1",
+      "email": "owner202@perdidobaybreeze.org",
+      "name": "Arthur & Helen Pendelton (Verified Unit Owner)",
+      "role": "UNIT_OWNER",
+      "unitNumber": "Unit 202",
+      "assocIds": [
+        "perdido-bay-breeze"
+      ],
+      "kdf": {
+        "algorithm": "PBKDF2-HMAC-SHA256",
+        "iterations": 210000,
+        "saltBase64": "x0YYmE83th1PSkA9zasPwQ=="
+      },
+      "serverAuthVerifierHex": "b3b2b33b5c03db8d8d5d5308bed1a52908a0fbed2a58f41fd1fa3c9cf086e20c",
+      "keyEnvelopes": {
+        "perdido-bay-breeze": "JFoNuJ1hGkJdIFkJuPT5vW+U1LyEq3SdNAMAsirzlZxpyikVZ/EySlf8iqLDx7G+Oz1nr9B72l8tniqp"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-pbb-01",
+      "assocId": "perdido-bay-breeze",
+      "category": "GOVERNING_DOCS",
+      "encryptedPath": "perdido-bay-breeze/doc-pbb-01.enc",
+      "encryptedMetaBase64": "i0VIF7TcX/9PC1NQuGuMAi6bSdgQauD+acoww4kvxPJyYE3BFYFNpaOgVcSqcKA5U8J2Jxi337X3It/4B77MJy9bPnr2paS78VmVojjojGrHKdqKdsK2WfbGvLa9AWR/UhhvwuXbn2XXpI/rz9rtjC+rTdOpMARe6+RjrmCAV+NvDw3M/YpkgxvQ9LyhYOB4sAQ7BPtsE7KRRM5y0drdWTW6lENvqrSxBiJ1+uue3YPqKZXte5Nf7KTPHZ7Q8zu+x768QnX8hdMT7agR8IXjP3SGGrZ8NdP1Jsdjgw==",
+      "plaintextSizeBytes": 2243,
+      "encryptedSizeBytes": 2271,
+      "plaintextSha256": "d148a17996e5ef1ae7b7d07b210f5507eb084f647ec6a98212d50ac22e7edf3d",
+      "ciphertextSha256": "96d204b936c554704785efa88b209e2f218627ef03479a61d2ae9da5d31aa9bf",
+      "recordCreatedDate": "2026-01-10",
+      "uploadedAt": "2026-01-14T15:20:00Z",
+      "meetingDate": null,
+      "noticeRule": "STATUTORY_30_DAY",
+      "archiveTier": "ACTIVE",
+      "piiAttested": true
+    },
+    {
+      "id": "doc-pbb-02",
+      "assocId": "perdido-bay-breeze",
+      "category": "BUDGETS_FINANCIALS",
+      "encryptedPath": "perdido-bay-breeze/doc-pbb-02.enc",
+      "encryptedMetaBase64": "q/2To3w+MB4/WNo4tPUXQm/Tulk57sI3d5eSwX5pscWK3OdREzmUCFusdVmWevPtCEkwxpF35yqwupWT6dUXzTwcGww80xGac7yiRePhMKCYQcCUIFnrNMCFHVNbMbRL/AGr9/V2g4vYbkl3VyftKsRDAd0nZYgK+yckiZsvI388/1O/Hw/UZjw8f5ThlwXX2TaYodjwA0q2G/ZoR6PUrsA2y39XC/8pQG7esCQTiWsT3DupxbrSZj6VlHL47YCXY1wN4auChzheLjEBmByB",
+      "plaintextSizeBytes": 2258,
+      "encryptedSizeBytes": 2286,
+      "plaintextSha256": "d8730f7df58dc9a330c27e925689413040c0f727fd76da5e7f1a2911b8da7d6e",
+      "ciphertextSha256": "4870636f7998cc97568b462d435197404559e7877a7584613991533e08b843fd",
+      "recordCreatedDate": "2026-11-18",
+      "uploadedAt": "2026-11-21T16:05:00Z",
+      "meetingDate": null,
+      "noticeRule": "STATUTORY_30_DAY",
+      "archiveTier": "ACTIVE",
+      "piiAttested": true
+    },
+    {
+      "id": "doc-pbb-03",
+      "assocId": "perdido-bay-breeze",
+      "category": "MEETING_AGENDAS",
+      "encryptedPath": "perdido-bay-breeze/doc-pbb-03.enc",
+      "encryptedMetaBase64": "buonDYY5tbWts61DczLo7JqvR8ehpK+vCDDufcYoNo6VPh2FLIKXHw6maJZp9biZiinLbAAnfaNVXJZx5QKa+8I9T1taxqs4NfDJB3QEIfFDU2rg1IBahp7ebSRJpiLNbP2vZda3ojD5U2ZShlXbiV1HwW2CzcbQJjGFrJjsxlulGEUkmkyLgBiqtqwYJAPDV+d6tyzd9bS/ARFEaqAp6xL7saiQ9mghuM1q4N1wAF3O+ypIGtGh0H0cpPKEaFFVc6y0Ns06a/pXrXWXj7gacyb1BYgj0+yUc0Red4ZQ0d5S6etCYzCWFMl57h78hZJS2DIPBFslHSzMsLOIh4q2AHX6FEq+oHMq7T7KETbyG5pHv1CYTpV0t40k1fvXo111zvU=",
+      "plaintextSizeBytes": 2332,
+      "encryptedSizeBytes": 2360,
+      "plaintextSha256": "cbcba54e782ff60f43a15a82c40e63e745f3d2391cd431124aa473ee5f0ed484",
+      "ciphertextSha256": "fe26d992521a67f546fa5ee8324951bd168a83b21a9789f34763c09d85187629",
+      "recordCreatedDate": "2026-12-01",
+      "uploadedAt": "2026-12-01T14:00:00Z",
+      "meetingDate": "2026-12-18",
+      "noticeRule": "OWNER_MEETING_14_DAY",
+      "archiveTier": "ACTIVE",
+      "piiAttested": true
+    },
+    {
+      "id": "doc-pbb-04",
+      "assocId": "perdido-bay-breeze",
+      "category": "MEETING_MINUTES",
+      "encryptedPath": "perdido-bay-breeze/doc-pbb-04.enc",
+      "encryptedMetaBase64": "dSKs1AscVhC3lz0xtKBEfM4OdFuXMmUx9QiHI6GTRsCHLm2mt3ICOr6H8gHYwV9HGY7/jbmPNUV7F9eIrT2Jz/F80It0WDfhpIVn+N7TD1+y61gthQ5t7g0AkjAcor25xflxi8eCjNsaSxdnIRHkG+2IGzFuZjEW4cu6k1oc4zAAAsDfRbq1eDhxl2dq3Hhc2zmwchf88zcxcDr2/rIzL1418yhPBTu+3cr0+qtL8aZz1d39su97eNIRve3x/39FlGm73Gm+ZwQtsCLMkSz5tZUi924IsgmQjJdLdJCgN17dC4mS5hrSpl2JdHiHWlr1OGrj33XkIG6A8mLDTd5dqdM6AqI+wRB2ELx21RHoBU3Hkn6mrQG2mXL8gL/e8ohY0JcI9aKJTc/o",
+      "plaintextSizeBytes": 2312,
+      "encryptedSizeBytes": 2340,
+      "plaintextSha256": "0b8322ff4e06e18829a277aa78e97ca420f51dfefeffafa1f283276852587cc2",
+      "ciphertextSha256": "f40f7a9f1f90c0b1db9577b0c35f2af41aba74f8c450eddb189b57d82044cb4c",
+      "recordCreatedDate": "2026-11-20",
+      "uploadedAt": "2026-11-24T10:30:00Z",
+      "meetingDate": "2026-11-18",
+      "noticeRule": "STATUTORY_30_DAY",
+      "archiveTier": "ACTIVE_12_MONTH",
+      "piiAttested": true
+    },
+    {
+      "id": "doc-pbb-05",
+      "assocId": "perdido-bay-breeze",
+      "category": "MEETING_MINUTES",
+      "encryptedPath": "perdido-bay-breeze/doc-pbb-05.enc",
+      "encryptedMetaBase64": "BL+/JXfv7N3RhxEdQ4rUZ/uteDa1gK+QIqST8oZv4w32NXPz5qTu/6fSSciE1fMkN6H/Fip3xT3maIpLAB3iRJc4qX3RfFfkpKk8KwRelJAft4XfyHCKS43ftyqV/CaEZzpjDWoqnsaWkgmGiylWrTArVcr/Ku0lGHCarIqQwpQDOU1KOOXn+r3emQtmhnVmdF4reCwQoyjSq+AX8mlCnRg6lESKp9QZj0V3fkte1t64JsHBEz7APCJkB2auJz6vM94R6+vuZAvIIvMMM9SKpOiO2vGUFLw6vWvyuvSsMfvGFRvJca/NZutJz6w93kVGo5TQWIB8gkcU",
+      "plaintextSizeBytes": 2194,
+      "encryptedSizeBytes": 2222,
+      "plaintextSha256": "97c2576b4de7f8259e40096a17d5259b567e6f1bcc8be431e69d3afa526da148",
+      "ciphertextSha256": "342db3f2355c2ccb41358e0c4d67fedcf0825d1c8e77568162ee6ae0dace2fd3",
+      "recordCreatedDate": "2024-10-19",
+      "uploadedAt": "2024-10-22T11:15:00Z",
+      "meetingDate": "2024-10-17",
+      "noticeRule": "STATUTORY_30_DAY",
+      "archiveTier": "PERMANENT_ARCHIVE",
+      "piiAttested": true
+    },
+    {
+      "id": "doc-pbb-06",
+      "assocId": "perdido-bay-breeze",
+      "category": "SIRS_INSPECTIONS",
+      "encryptedPath": "perdido-bay-breeze/doc-pbb-06.enc",
+      "encryptedMetaBase64": "aqGUFE80/Jgo2CnIx9dutfgIFMb1W2X1lcN1ji4GOxmC/9MY32kaCBJKph9ODsHjefBisHjwSnbuph86wS1iZCq5TNZSlnacUFZD/5NWow+BlflN4oQZDJhMP6QaoxYjVu7SpowSgPtdzyTRlK0fCmLSkjMtWPiuoX++wWJWvDMEVP79cxLJjCe3KfJvM7uerlqzwXYYYwhzV6VNzpJM5QIJTdIshFquSC+F6PvR8PboW18o0QwW8chCx7RUwY/JamZIzmZDZnDoahAQvepWLb10hDEKjwJJMK3dW8wJi1yDsiCn",
+      "plaintextSizeBytes": 2221,
+      "encryptedSizeBytes": 2249,
+      "plaintextSha256": "0497ca50b50d4e88428977e94ad15454ba94884b0e14495b317d1bc49f25de6d",
+      "ciphertextSha256": "7abf376df32940f037e9130119b19f2baeb831af25acee43644ac56a1060339b",
+      "recordCreatedDate": "2026-09-12",
+      "uploadedAt": "2026-09-18T13:45:00Z",
+      "meetingDate": null,
+      "noticeRule": "STATUTORY_30_DAY",
+      "archiveTier": "ACTIVE",
+      "piiAttested": true
+    },
+    {
+      "id": "doc-pbb-07",
+      "assocId": "perdido-bay-breeze",
+      "category": "CONTRACTS_BIDS",
+      "encryptedPath": "perdido-bay-breeze/doc-pbb-07.enc",
+      "encryptedMetaBase64": "jT3IOx3iTCSVWdzERFEVZ/3V48oC1grtKAXz6I7SUvyWlfx1E1rQC7nd3lRu0eNRzNmKWy7qcU+Mq6MhcLXFNLTFIEq7OizT0cYXdndOZ4SMUG1wlIdB7bOfPRwLQF8FABXM9KQBFTzKbqv5GeQ+IXWThOoyPiKRtkGKUEPvUMAKMyNrJOSTO8UVQ8CkzwP18zpqf5eG9+En+/bvk4stD822U9lFGwcRiG0jbjgGi/aIxXk9FHBSH/ZHI0d8g5BgTfgD8Ia8D2Jpji5j6XIE7oX7PoYS2SVTqqIKoWWDYJtLKM9vIp6bXBZguwTFCqASzN6diUWy",
+      "plaintextSizeBytes": 2191,
+      "encryptedSizeBytes": 2219,
+      "plaintextSha256": "c055835a49596c8b724b249b4ba7f457403b9cd865c6d9e7349bd39ef449cd35",
+      "ciphertextSha256": "24e2c938bd7825fa5d978b6671a48da1fa790f21e2445a6b4ff09d095b5ba683",
+      "recordCreatedDate": "2026-10-04",
+      "uploadedAt": "2026-10-09T09:15:00Z",
+      "meetingDate": null,
+      "noticeRule": "STATUTORY_30_DAY",
+      "archiveTier": "ACTIVE",
+      "piiAttested": true
+    },
+    {
+      "id": "doc-srs-01",
+      "assocId": "santa-rosa-towers",
+      "category": "GOVERNING_DOCS",
+      "encryptedPath": "santa-rosa-towers/doc-srs-01.enc",
+      "encryptedMetaBase64": "TV9BoVTGwCwVRloJt5RJgS/lrFH7iIhYoxPocaZ64/MIaoz0GnOnoFVDefV7Hy8hc5GuJ/JZ2er1gqQGToCoMj1Z8QporTvYdSymSuD3ScH49nGxlqTv7YCZ+N9PibhHeHJ8SeIdTRfaXbT+h5jrQCB/7carsdqF9RSu9/6jhWd8SvcAdBVvUkUANI6zGtYjKaeOKGQ07x13T8w1hwNWvgj0HayRa2ry9D90wTVWw4JbBzq6+QXZnIDFcK6BgWUbmvWAIFbRrD+tIhcVpQst4nZt8NPKzSd0NNEFL2o4eXmHKUjQexPw",
+      "plaintextSizeBytes": 2191,
+      "encryptedSizeBytes": 2219,
+      "plaintextSha256": "09ce0903ad01a133da56e62f0bcbe91065a7072b15ba1f04f7cf8f9d407227ca",
+      "ciphertextSha256": "00f487f1e470bd8ec409c785971f25d666378881472f6339dd306dfb22ab4073",
+      "recordCreatedDate": "2026-01-05",
+      "uploadedAt": "2026-01-08T11:00:00Z",
+      "meetingDate": null,
+      "noticeRule": "STATUTORY_30_DAY",
+      "archiveTier": "ACTIVE",
+      "piiAttested": true
+    },
+    {
+      "id": "doc-srs-02",
+      "assocId": "santa-rosa-towers",
+      "category": "MEETING_AGENDAS",
+      "encryptedPath": "santa-rosa-towers/doc-srs-02.enc",
+      "encryptedMetaBase64": "wqvMRjf3q7Cn5do6G3mXflKGt55q//1nGIOFZJqvCZF0MfME+cT71yensxgsb9c238KdxeUkWlLqlfLr50zgcCGFI225rWPDo2R6g7aIvEJugN8Ae0PPNYbS+QBA1qM3GsH0/58af34YWhgTP907ENV4pkIZmunyG9SB/HjwtW0c5CJeYr+PkDzafBPju8E7FZxrSgYmt5ymBKKm7H39irONd+LmzDICUJqV66FVpN1SwU/G97mzwZZhDfy26E1KPBiaQcj64/NTSDlgT8CL2926yozIx+w8TWTy/fGDJyz/iLEHU+R70VvbuyP4i4+hASvEQ1qUvL/V47adV0tAjX2/R2IIoBRjfTd05S0gRcN1dRZptJKN3tCH5yNdcENDmjuMXltP3XrS",
+      "plaintextSizeBytes": 2138,
+      "encryptedSizeBytes": 2166,
+      "plaintextSha256": "b036325f893f88603a34a6d35d9b8b325f29aac2bc72bacb9dd99410dbe980e4",
+      "ciphertextSha256": "ac32f5b62c4e6f24febae808ebf226c3fc7919ee3fdc32e0504205dc6fb74909",
+      "recordCreatedDate": "2026-12-10",
+      "uploadedAt": "2026-12-10T15:00:00Z",
+      "meetingDate": "2026-12-16",
+      "noticeRule": "BOARD_MEETING_48_HR",
+      "archiveTier": "ACTIVE",
+      "piiAttested": true
+    },
+    {
+      "id": "doc-srs-03",
+      "assocId": "santa-rosa-towers",
+      "category": "SIRS_INSPECTIONS",
+      "encryptedPath": "santa-rosa-towers/doc-srs-03.enc",
+      "encryptedMetaBase64": "xos/VjujHA9wrmzqkBvlSjjIXqBr9pl5uW6r+i+7OpPcwbBIdVvW6dQ+bEHSwmZ37JJu9RlKCOqKMGRxDNzZ5zxyA3Cl7fAdvUtfhlVVSGCC0r0byk70j9wjXIzRJxAunmAY0c1u3cK4dVQ9Qis47W8fSCdyGVDN1T7eWfVEPeuiQ3yMbweCpLZhfSX8xiKMZPiW7lr6j0S5wXAmPt1bLcwpv7gBRgjUj4ojeQd6CJgDEntgVZTUtZ2bSxMasMK4dMhqaGYcFZcoxezrfzCB3CvELLnDp+e0k9+WdaodeUuUErNfi/nceDRLPgwTCvgPEt9SPhPe",
+      "plaintextSizeBytes": 2084,
+      "encryptedSizeBytes": 2112,
+      "plaintextSha256": "5324b71937b5123e0060483af54eb670b4bdb6561d4b97e34d9db7e0e4e5db91",
+      "ciphertextSha256": "728288b1b32836c1adc61e357626b431dcc7c3c37a3adc7d0d5fdd23ec96aebe",
+      "recordCreatedDate": "2026-08-15",
+      "uploadedAt": "2026-08-22T14:10:00Z",
+      "meetingDate": null,
+      "noticeRule": "STATUTORY_30_DAY",
+      "archiveTier": "ACTIVE",
+      "piiAttested": true
+    }
+  ],
+  "auditLog": [
+    {
+      "id": "aud-doc-pbb-01",
+      "assocId": "perdido-bay-breeze",
+      "timestamp": "2026-01-14T15:20:00Z",
+      "action": "OFFICIAL_RECORD_PUBLISHED",
+      "encryptedDetailBase64": "25qitA4W+8V0IRj35ONM0SopdHDXgESO2f/+r/bygcQYSUj/ROW/6F6CS/Sxkh81i3KjMIpnuRY60sxBx/GADNfWWnz9RwCTz7b9Bj9DMdRQR8BU0l8zqPz0mQQNSGqB0vCRHnTJhLUaJIZrCRNm49x59TA+Lh1Nxq0ACArcjYI56rusuvnDkfpRTy+EyG+s4peTkmdNhalgHfeTaSQdxaktQ1T6GluvrIDFX306r6WUlXqNmRjwfiiTegBpeW5QR1WH"
+    },
+    {
+      "id": "aud-doc-pbb-02",
+      "assocId": "perdido-bay-breeze",
+      "timestamp": "2026-11-21T16:05:00Z",
+      "action": "OFFICIAL_RECORD_PUBLISHED",
+      "encryptedDetailBase64": "tZe0/BX3TLiLIzDtdhusf9aPIvh9/2KopVTPzbX09zQm+GEpj/dfTRX6aNFvVuh41DT67zOlHMIlmvm1OnCnP223M1XVDl1P9QEQbLgjulWVYTUnJ/g4WTtG7TIezUaJUtGuf6AdE/fiA6oD8x+lKQMeHB8TmGzro2tO9Sa6C4Y3jMLzaB2Vse3CxISoWX5TtXcB7lBts3ZO60kgudsi1HgOJCRZS3N5+tNuKc+rdZU/Y7RWDiL72lI="
+    },
+    {
+      "id": "aud-doc-pbb-03",
+      "assocId": "perdido-bay-breeze",
+      "timestamp": "2026-12-01T14:00:00Z",
+      "action": "OFFICIAL_RECORD_PUBLISHED",
+      "encryptedDetailBase64": "vb3oC/MHF50iBYqcZJN72VeRATIAhErSiIyfVMuHef0x7vIeB/Pl/7vXJ4SSuJv0TMfXXMx3sU6EQXqV5n4xrQcM4VbwKyQsmcMTxatfh8/VYmwvWyEZfMp2eeGkwLLwZe8GhywOsK4jOHQgBoI88tFYbD4nSFljVlZFcmrbgmkquVWipNnJIuF/oIsv9AIygic7CwO3kbWtLxMrLRLZLb6wvul7Rp4csieo0HhDAjltUrgb8TIgHTJo/hPkqpwyTH50QDn9JBNQAh+I5uQGi10dV2kFIA=="
+    },
+    {
+      "id": "aud-doc-pbb-04",
+      "assocId": "perdido-bay-breeze",
+      "timestamp": "2026-11-24T10:30:00Z",
+      "action": "OFFICIAL_RECORD_PUBLISHED",
+      "encryptedDetailBase64": "sCzpiRjVvyr0OpGMUgHVAQfZN9WacOAdu3Bjbvs82pwo7AF9bxJfdAmh1KT6g7xv95hRvjJPiq4jWP+B+M6RifaDZLRMTHjt+WvV/3M0k3+2xLypkhbMgoE4Ws1Pukve2BME1pVhP9dJjUM3JnkumzA4GBm/JrxWvVo0sLHpqBulD04I+aFV63n3LE1VJHwpdhB5X1ZVGKaeqmZYVPCJlGzLeofmvVRoDwIZ043L9fvlmpMkH0brU7KZPRrU8HzDKlCSTGxBFLmWll190IV8S3CiPFGlA/4rMHQ2ADZN"
+    },
+    {
+      "id": "aud-doc-pbb-05",
+      "assocId": "perdido-bay-breeze",
+      "timestamp": "2024-10-22T11:15:00Z",
+      "action": "OFFICIAL_RECORD_PUBLISHED",
+      "encryptedDetailBase64": "JZ+1c7cKS18gySNh4y711sTGHCL3TmdNttTe1Hm6qua/du2mCqKWCn7OGYEnDvNdof6tHcQjXxDmdkzNA0jZfklEN+5iM5jyWcKfXxf38CWWlkyrNC/32vvSfkMg8O5e6Y5WOwdQZ8xqWfaeALuFqf21XXVlw+ohh5xwe1iKsdhl69u8cRMA706jO8EbdEeUiT+arjw4F6nzhKXX/3j+Rff6uGk+UyyhBfiJpRIESg849OYbzbqf9GWPwt7HSeYWKIw3OtcbzobHP8j3vTRYSq5JURuoUjsa80TJ"
+    },
+    {
+      "id": "aud-doc-pbb-06",
+      "assocId": "perdido-bay-breeze",
+      "timestamp": "2026-09-18T13:45:00Z",
+      "action": "OFFICIAL_RECORD_PUBLISHED",
+      "encryptedDetailBase64": "zy7hAbIfwk3GbeqD/6UneMKmGUxaDv+XWidipp/+wieVn08RRY4sNXAlHiPLChFgOHegx3tR4jHwYNj1UFmkyElHhpapnS2bNbTjf5XBiG4ae+oPEkym/MZXqL1vbXZp7JxJxRxdRt0uhxgobUxapIGR0vFRUswbvTab418mo8fWE0TRn6WRw+oooJBLYF04TU8chqsizWgD/CXBpn42czzByTsWbX7zG4fSdV7MkNGlsq5gqJ02atWyKF8NKT3xGvDnMJ3e+xWXROUywQFLeMI="
+    },
+    {
+      "id": "aud-doc-pbb-07",
+      "assocId": "perdido-bay-breeze",
+      "timestamp": "2026-10-09T09:15:00Z",
+      "action": "OFFICIAL_RECORD_PUBLISHED",
+      "encryptedDetailBase64": "10JtvhGwIc3F7w6b6x5OpzNCtKG/qKZH1SSHbty1cpD4NSWgdsEi7ZPfK8VaqvmwTG7Jo5PEaN6Gk469dN7CXen4rOUlBgW4B0LMQ8u3GFZh2lgXgvFXKfVKve5g3khgpHBn6hUtozFa/VRs8CcCIKPRhq4LK1BTb65WYjRr5EZopFPmXg50h8h+8/Z94hoBNQNj8InwzpJgSlkcGULjVeOVRa2fVXuj/PdLPcPxVF6IZ5z0W469F6qm77ZqOySeNnklvByrHVba42Azl0JJNU3YO8gUBpjMTcXOoA=="
+    },
+    {
+      "id": "aud-doc-srs-01",
+      "assocId": "santa-rosa-towers",
+      "timestamp": "2026-01-08T11:00:00Z",
+      "action": "OFFICIAL_RECORD_PUBLISHED",
+      "encryptedDetailBase64": "iZqlpP1v7uAc89Q/DeyClFs+9jfKWcCuaVmsk9WTXuXuJpFNSTK7XRVsLLZOJRvioZOlOZNVhb4OTDU1EgF3axM00ecNmd8Ca/+c0cZEU2kCU+qSF0HYWCxnTTjtaJE0nQQVXF6Nb8HEo2Vd+vCysM4YHEwTzPsEnbLS1TiT6sHMfnhaZWznl4xaIHwV0ZioZRt04w7czv8sdHQz9j9xyPWfq1KHfqxvxDNO285EmDjdrRQY4ZM4xEDTJeD1FMKCOduxBi0DE4KNKVgDOKUM+v7OkBbN"
+    },
+    {
+      "id": "aud-doc-srs-02",
+      "assocId": "santa-rosa-towers",
+      "timestamp": "2026-12-10T15:00:00Z",
+      "action": "OFFICIAL_RECORD_PUBLISHED",
+      "encryptedDetailBase64": "Td6lPOfBdUGJzOnYRkQgDudE3qtYqJb8v0odp9j3FGt32ZKSj+xr5uHy3bV2Gu88Yy5cQ6kZ7P9cdqqPmFOah9HMOBGJbISa8zjr/o0JmUn5BkJk+RM+hLANHwpxg3Sp/MYoAq7TsUcp2ZhbPVzg+F0U1IMkD5hRibNsQo47sCfYzR3Co3OqY33hn2Ysew8BTYNh5IjyAdS8NuRg4kKalz9w8JcRTb5/i533YipKiWBun7EsBksgzz39nKE/dxfdeEYdtRkbDcFbqOtyrCKI/RTM5yFUNIQYkLqeGdOZhNez"
+    },
+    {
+      "id": "aud-doc-srs-03",
+      "assocId": "santa-rosa-towers",
+      "timestamp": "2026-08-22T14:10:00Z",
+      "action": "OFFICIAL_RECORD_PUBLISHED",
+      "encryptedDetailBase64": "BRiFGdEQjiYVyV4pCDEiYWB8ncA1oCGStrdrJlGosf4wdAJjUPciU6lyXUC6GOM+oiZqRHrJv/SZjutNPqjsTOIkgC5M26zSoyzYobnahcuQkpaBeCAMWQQx8Vki2GufEl+EVT0BPP0NfYlOEwQBy1dSgk3BmPVkl4F8NDPb5Tmd98Y/muRQjwYUcKPnHSIWv8g/OlWuKc2uTJDGKsgi5GDEBm9jt+yXP+a4Zp1uBPiOB7yJs2eAG309+YbyR2cNcseLKhF1h1/7UJ1fWNTR04wA7afg6wm5B4HLehy0Bb2vAQ=="
+    }
+  ]
+}

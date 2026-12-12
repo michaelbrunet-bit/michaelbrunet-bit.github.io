@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Knowledge Florida Ch. 718 CoA Official Records Portal — Property Manager Demo</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Persistent Top White-Label & Security Status Bar -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <span style="color:#fbbf24; font-weight:800;">🔒 ZERO-KNOWLEDGE AES-256-GCM VAULT</span>
+        <span style="margin-left:8px; color:#94a3b8;" id="security-status-label">Vault Locked — Server &amp; Host Have Zero Unauthenticated Visibility</span>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-outline-dark" id="btn-open-branding">🏷️ White-Label for Your CoA &amp; PM Firm</button>
+        <button class="btn btn-sm btn-gold hidden" id="btn-lock-vault">🔒 Lock Vault &amp; Wipe RAM Keys</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 1: MANDATORY CRYPTOGRAPHIC AUTHENTICATION GATE                     -->
+  <!-- ======================================================================= -->
+  <section class="auth-screen" id="auth-screen">
+    <div class="auth-grid">
+      <div class="auth-pitch">
+        <div class="eyebrow-pill">FLORIDA STATUTE § 718.111(12)(g) • HB 1021 (25+ UNITS) • HB 913</div>
+        <h1 id="pitch-headline">Official Records Compliance Portal for <span id="brand-pm-hero">Gulf Coast Community Management</span></h1>
+        <p style="color:#cbd5e1; font-size:0.96rem; margin:0 0 16px;">
+          Purpose-built for Florida Property Management firms and Condominium Associations (25+ units) to satisfy statutory digital record mandates <strong>without migrating your accounting software</strong>.
+        </p>
+        <ul style="padding-left:19px; color:#e2e8f0; font-size:0.9rem; margin:0 0 18px;">
+          <li style="margin-bottom:8px;"><strong>True Zero-Knowledge Encryption (<code>AES-256-GCM</code>):</strong> Every PDF and document title is encrypted inside the browser before storage. Even the platform host cannot view files without an explicitly granted Key Envelope.</li>
+          <li style="margin-bottom:8px;"><strong>Stops Walk-In Record Inspection Demands:</strong> Posting records here legally satisfies owner inspection requests online under § 718.111(12)(g).</li>
+          <li style="margin-bottom:8px;"><strong>Multi-CoA Property Manager Switcher:</strong> Administer all managed complexes from one screen with automated <strong>30-day</strong>, <strong>14-day</strong>, and <strong>48-hour</strong> statutory clocks + pre-upload <strong>§ 718.111(12)(c) SSN/PII blocking</strong>.</li>
+          <li><strong>Flexible Partnership:</strong> Self-administer for <strong>$35/CoA/mo</strong> OR choose <strong>$129/CoA/mo Done-For-You Clerk</strong> where we handle redaction checks &amp; uploads for your LCAMs.</li>
+        </ul>
+        <div style="background:rgba(15,118,110,0.25); border:1px solid #14b8a6; padding:11px 14px; border-radius:10px; font-size:0.83rem; color:#ccfbf1;">
+          <strong>Cryptographic Proof Built In:</strong> Once signed in, click <em>"🔬 Raw Ciphertext"</em> on any record to verify raw server files contain zero readable text or <code>%PDF</code> headers.
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <h2 style="margin:0 0 4px; color:var(--navy);">Authenticate to Unwrap Vault Key</h2>
+        <p style="margin:0 0 14px; font-size:0.86rem; color:var(--muted);">
+          Your passphrase derives a local 256-bit Key-Encryption Key via <code>PBKDF2-SHA256</code> (210,000 iterations) strictly inside your browser.
+        </p>
+
+        <div id="auth-error" class="alert-box alert-red hidden"></div>
+
+        <form id="login-form">
+          <div class="form-row">
+            <label for="login-email">Authorized Email</label>
+            <input type="email" id="login-email" required placeholder="dana.mercer@gulfcoastcam.com" autocomplete="username" />
+          </div>
+          <div class="form-row">
+            <label for="login-password">Vault Passphrase</label>
+            <input type="password" id="login-password" required placeholder="Enter vault passphrase" autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn btn-blue" id="btn-login-submit" style="width:100%; padding:11px;">
+            🔑 Derive Key &amp; Unlock Encrypted Vault
+          </button>
+        </form>
+
+        <div style="margin-top:18px; border-top:1px solid #e2e8f0; padding-top:14px;">
+          <div style="font-size:0.8rem; font-weight:700; color:var(--navy);">1-Click Demo Credentials (Click to Fill, Then Unlock):</div>
+          <div class="demo-acct-grid">
+            <button type="button" class="demo-acct-btn" data-fill-email="dana.mercer@gulfcoastcam.com" data-fill-pass="GulfCoastCAM!2026">
+              <strong>🏢 Property Manager (LCAM)</strong><br/>
+              <span style="color:var(--muted);">Multi-CoA Portfolio (2 Complexes)</span>
+            </button>
+            <button type="button" class="demo-acct-btn" data-fill-email="president@perdidobaybreeze.org" data-fill-pass="BoardVault!2026">
+              <strong>🏛️ CoA Board Admin</strong><br/>
+              <span style="color:var(--muted);">Board Sovereignty (Primary CoA)</span>
+            </button>
+            <button type="button" class="demo-acct-btn" data-fill-email="michael.brunet@gmail.com" data-fill-pass="ClerkService!2026">
+              <strong>🗂️ Platform Host / Clerk</strong><br/>
+              <span style="color:var(--muted);">Proves Zero-Knowledge Block on CoA #2!</span>
+            </button>
+            <button type="button" class="demo-acct-btn" data-fill-email="owner202@perdidobaybreeze.org" data-fill-pass="UnitOwner202!2026">
+              <strong>🏠 Verified Unit Owner</strong><br/>
+              <span style="color:var(--muted);">Read-Only Unit 202 Access</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 2: AUTHENTICATED & CLIENT-DECRYPTED VAULT                          -->
+  <!-- ======================================================================= -->
+  <div id="vault-screen" class="hidden">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-top">
+          <div>
+            <div class="eyebrow-pill" id="header-pm-pill">MANAGED BY GULF COAST COMMUNITY MANAGEMENT</div>
+            <h1 id="assoc-name">Encrypted Condominium Vault</h1>
+            <div style="color:#cbd5e1; font-size:0.92rem;" id="assoc-subtitle"></div>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:flex-end; gap:9px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <label for="assoc-select" style="font-size:0.84rem; font-weight:700;">Active Complex:</label>
+              <select id="assoc-select" aria-label="Switch managed condominium"></select>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;" id="header-buttons">
+              <button class="btn btn-gold" id="btn-open-upload">＋ Encrypt &amp; Publish Record</button>
+              <button class="btn btn-outline-dark" id="btn-toggle-pitch">💼 PM Pricing &amp; Cost Math ($35 vs $129)</button>
+              <button class="btn btn-teal" id="btn-turnover-zip">⬇ Decrypt &amp; Export HB 913 Turnover ZIP</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <!-- Zero-Knowledge Host Block Banner (Shown when Platform Host lacks Key Envelope on $35/mo Self-Admin CoA!) -->
+      <section class="panel hidden" id="zk-blocked-panel" style="border:2px solid var(--red); background:#fff5f5;">
+        <h2 style="margin:0 0 8px; color:var(--red);">🔒 Zero-Knowledge Host Isolation Enforced — Cannot Decrypt</h2>
+        <p style="margin:0 0 10px; font-size:0.93rem;">
+          You are authenticated as <strong>Platform Host / Clerk (<code>michael.brunet@gmail.com</code>)</strong>, and this complex is configured on the <strong>$35/mo CAM Self-Administered Zero-Knowledge Tier</strong>.
+        </p>
+        <p style="margin:0; font-size:0.89rem; color:var(--muted);">
+          Because the Property Manager &amp; CoA Board did <strong>not</strong> grant a Clerk Key Envelope for this complex, all <strong id="zk-doc-count">0</strong> files and titles remain locked as <code>AES-256-GCM</code> ciphertext—mathematically unreadable even by you as the system host. Switch back to Complex #1 (or sign in as the <strong>Property Manager</strong>) to unwrap and decrypt!
+        </p>
+      </section>
+
+      <!-- KPI Strip -->
+      <section class="kpi-grid" id="kpi-section">
+        <div class="kpi-card">
+          <div class="kpi-label">Statutory § 718.111(12)(g) Folders</div>
+          <div class="kpi-value" id="kpi-coverage">-- / 6</div>
+          <div class="kpi-sub">Mandatory Florida CoA record categories</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">30-Day &amp; Meeting Notice Clocks</div>
+          <div class="kpi-value" id="kpi-timeliness">100%</div>
+          <div class="kpi-sub">Immutable upload &amp; SHA-256 proof</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Agendas &amp; Minutes Storage Cost</div>
+          <div class="kpi-value">$0.000 / mo</div>
+          <div class="kpi-sub" id="kpi-minutes-sub">10 yrs permanent PDFs &lt; $0.004/mo</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Authenticated Vault Session</div>
+          <div class="kpi-value" id="kpi-user-role" style="font-size:1rem;">--</div>
+          <div class="kpi-sub" id="kpi-key-status">256-bit AES-GCM Key Unwrapped in RAM</div>
+        </div>
+      </section>
+
+      <!-- Property Management Company Partnership, Pricing & Cost Math Panel -->
+      <section class="panel hidden" id="pitch-panel">
+        <div class="panel-header">
+          <h2>💼 Property Management Partnership Options &amp; Storage Cost Calculator</h2>
+          <button class="btn btn-outline btn-sm" id="btn-close-pitch">Close</button>
+        </div>
+        <div class="tier-cards" style="margin-bottom:16px;">
+          <div class="tier-card highlight">
+            <div class="badge badge-green" style="margin-bottom:6px;">OPTION A • FOR IN-HOUSE CAM TEAMS</div>
+            <h3 style="margin:0 0 4px; color:var(--navy);">CAM Self-Administered Vault — $35 / CoA / mo</h3>
+            <p style="font-size:0.86rem; color:var(--muted); margin:0 0 10px;">
+              Wholesale multi-association portal for your LCAMs &amp; admin staff. Works alongside AppFolio, Buildium, Vantaca, TOPS, or QuickBooks with zero accounting migration.
+            </p>
+            <ul style="font-size:0.84rem; padding-left:18px; margin:0;">
+              <li><strong>Strict Zero-Knowledge Host Mode:</strong> Only your PM staff, Board, and verified Owners hold decryption envelopes (platform operator has zero visibility).</li>
+              <li>Single login across every 25+ unit CoA your firm manages.</li>
+              <li>Unlimited permanent Meeting Agendas &amp; Minutes archive included ($0 extra) + 1-click HB 913 20-Day Turnover ZIP export.</li>
+            </ul>
+          </div>
+
+          <div class="tier-card">
+            <div class="badge badge-amber" style="margin-bottom:6px;">OPTION B • ZERO WORK FOR BUSY LCAMS</div>
+            <h3 style="margin:0 0 4px; color:var(--navy);">Done-For-You Document Clerk — $129 / CoA / mo</h3>
+            <p style="font-size:0.86rem; color:var(--muted); margin:0 0 10px;">
+              (+ $299 one-time historical binder setup). Your CAMs simply forward approved PDFs—we handle § 718.111(12)(c) PII verification, categorization, and 30-day statutory posting within 48 hours.
+            </p>
+            <ul style="font-size:0.84rem; padding-left:18px; margin:0;">
+              <li><strong>Explicit Revocable Clerk Key Envelope:</strong> Granted per CoA by the PM/Board and revocable in 1 click anytime.</li>
+              <li>Frees your CAMs from scanning, checking for unredacted SSNs/delinquency tabs, and tracking 14-day/30-day posting deadlines.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px;">
+          <strong>📊 Live Meeting Agendas &amp; Minutes Storage Math:</strong>
+          <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:8px;">
+            <label style="font-size:0.85rem;">Meetings/Year: <input type="number" id="calc-meetings" value="15" min="1" max="60" style="width:75px;" /></label>
+            <label style="font-size:0.85rem;">Years Retained Forever: <input type="number" id="calc-years" value="10" min="1" max="50" style="width:75px;" /></label>
+            <span id="calc-output" style="font-size:0.86rem; color:var(--green); font-weight:700;"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Encrypted Records Table -->
+      <section class="panel" id="records-panel">
+        <div class="panel-header">
+          <div>
+            <h2>📁 Decrypted Official Condominium Records (§ 718.111(12)(g), F.S.)</h2>
+            <div style="font-size:0.83rem; color:var(--muted);">
+              Decrypted live in browser memory via <code>WebCrypto AES-256-GCM</code>. Click <strong>🔬 Raw Ciphertext</strong> on any row to verify server-side encryption.
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="search-input" placeholder="Search decrypted titles..." />
+            <select id="tier-filter" aria-label="Filter retention window">
+              <option value="ALL">All Records (12-Mo Active + Permanent Archive)</option>
+              <option value="ACTIVE_ONLY">Preceding 12-Month Statutory Front View</option>
+              <option value="PERMANENT_ARCHIVE">Permanent Historical Minutes Archive (&gt;12 Mos)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cat-grid" id="category-grid"></div>
+
+        <div style="overflow-x:auto;">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Decrypted Record Title &amp; Category</th>
+                <th>Dates &amp; Notice Window</th>
+                <th>Statutory Clock</th>
+                <th>End-to-End Integrity (SHA-256)</th>
+                <th>Decrypt / Verify</th>
+              </tr>
+            </thead>
+            <tbody id="docs-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Decrypted Immutable Audit Trail -->
+      <section class="panel hidden" id="audit-panel">
+        <div class="panel-header">
+          <h2>🛡️ End-to-End Encrypted Statutory Audit Ledger</h2>
+          <span class="badge badge-green">Titles Encrypted at Rest • Admin-Only</span>
+        </div>
+        <div id="audit-list" style="font-size:0.85rem;"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: 1-CLICK WHITE-LABEL BRANDING (STORED LOCALLY IN BROWSER ONLY)  -->
+  <!-- ======================================================================= -->
+  <div class="modal-backdrop hidden" id="branding-modal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="margin:0; color:var(--navy);">🏷️ Customize Demo for Your CoA &amp; Property Manager</h2>
+        <button class="btn btn-outline btn-sm" id="btn-close-branding">✕</button>
+      </div>
+      <div class="alert-box alert-green">
+        <strong>Privacy Protected:</strong> Custom names entered here stay strictly inside your browser's local storage on this device—they are <strong>never</strong> uploaded to GitHub or any external server.
+      </div>
+      <form id="branding-form">
+        <div class="form-row">
+          <label for="br-pm">Property Management Company Name</label>
+          <input type="text" id="br-pm" placeholder="e.g., Premier Gulf Coast Property Management" required />
+        </div>
+        <div style="display:grid; grid-template-columns:2fr 1fr; gap:10px;">
+          <div class="form-row">
+            <label for="br-coa1">Your Complex / Primary CoA Name</label>
+            <input type="text" id="br-coa1" placeholder="e.g., Emerald Sound Condominium Association, Inc." required />
+          </div>
+          <div class="form-row">
+            <label for="br-units1">Unit Count (25+)</label>
+            <input type="number" id="br-units1" min="25" max="2000" value="48" required />
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:2fr 1fr; gap:10px;">
+          <div class="form-row">
+            <label for="br-coa2">Second Managed CoA (Demonstrates Multi-Complex Switcher)</label>
+            <input type="text" id="br-coa2" placeholder="e.g., Santa Rosa Sound Towers Condominium, Inc." required />
+          </div>
+          <div class="form-row">
+            <label for="br-units2">Unit Count (25+)</label>
+            <input type="number" id="br-units2" min="25" max="2000" value="84" required />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; gap:10px; margin-top:16px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" id="btn-reset-branding">Reset Default Demo Names</button>
+          <button type="submit" class="btn btn-blue">Apply Live White-Label Branding</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: CLIENT-SIDE AES-256-GCM ENCRYPT & PUBLISH                      -->
+  <!-- ======================================================================= -->
+  <div class="modal-backdrop hidden" id="upload-modal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="margin:0; color:var(--navy);">🔐 Client-Side Encrypt &amp; Publish Official Record</h2>
+        <button class="btn btn-outline btn-sm" id="btn-close-upload">✕</button>
+      </div>
+
+      <div class="alert-box alert-amber" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+        <span><strong>1-Click Meeting Demo Helpers:</strong></span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-outline" id="btn-demo-clean">Load Clean Minutes PDF</button>
+          <button type="button" class="btn btn-sm btn-danger-soft" id="btn-demo-ssn">Test Unredacted SSN Block (§ 718.111(12)(c))</button>
+        </div>
+      </div>
+
+      <div id="upload-feedback" class="hidden"></div>
+
+      <form id="upload-form">
+        <div class="form-row">
+          <label for="up-category">Statutory § 718.111(12)(g) Folder *</label>
+          <select id="up-category" required></select>
+        </div>
+        <div class="form-row">
+          <label for="up-title">Document Title (Encrypted with AES-256-GCM Before Upload) *</label>
+          <input type="text" id="up-title" required placeholder="e.g., December 2026 Approved Board Meeting Minutes" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-row">
+            <label for="up-created">Record Created / Approved Date *</label>
+            <input type="date" id="up-created" required />
+          </div>
+          <div class="form-row">
+            <label for="up-rule">Statutory Deadline Clock *</label>
+            <select id="up-rule">
+              <option value="STATUTORY_30_DAY">30-Day Official Record Rule</option>
+              <option value="BOARD_MEETING_48_HR">48-Hour Board Agenda Notice</option>
+              <option value="OWNER_MEETING_14_DAY">14-Day Owner / Budget Meeting Notice</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-row">
+            <label for="up-meeting">Meeting Date (Agendas / Minutes)</label>
+            <input type="date" id="up-meeting" />
+          </div>
+          <div class="form-row">
+            <label for="up-tier">Archive Window</label>
+            <select id="up-tier">
+              <option value="ACTIVE_12_MONTH">Preceding 12-Month Active View</option>
+              <option value="PERMANENT_ARCHIVE">Permanent Historical Minutes Archive</option>
+              <option value="ACTIVE">Permanent Core Record</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="up-video">HB 913 Video Meeting Link (Optional — $0 Storage Cost)</label>
+          <input type="url" id="up-video" placeholder="https://zoom.us/rec/... or unlisted YouTube URL" />
+        </div>
+        <div class="form-row">
+          <label for="up-file">Select Official PDF File *</label>
+          <input type="file" id="up-file" accept=".pdf,application/pdf" />
+          <div id="demo-file-note" style="font-size:0.8rem; color:var(--green); margin-top:4px;"></div>
+        </div>
+        <div class="form-row" style="background:#f8fafc; padding:10px 12px; border-radius:8px; border:1px solid var(--border);">
+          <label style="display:flex; gap:8px; align-items:flex-start; cursor:pointer; margin:0; font-weight:600;">
+            <input type="checkbox" id="up-attest" required style="margin-top:3px;" />
+            <span>I attest this file excludes unit-owner SSNs, medical/personnel files, attorney-client privileged records, and individual unit delinquency ledgers per <strong>§ 718.111(12)(c), F.S.</strong></span>
+          </label>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+          <button type="button" class="btn btn-outline" id="btn-cancel-upload">Cancel</button>
+          <button type="submit" class="btn btn-blue">🔒 Scan PII, Encrypt (AES-256-GCM) &amp; Upload</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 3: RAW SERVER CIPHERTEXT INSPECTOR (PROVES ZERO HOST VISIBILITY)  -->
+  <!-- ======================================================================= -->
+  <div class="modal-backdrop hidden" id="cipher-modal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0; color:var(--navy);">🔬 Raw Server Storage Inspector (<code>.enc</code> Blob)</h2>
+        <button class="btn btn-outline btn-sm" id="btn-close-cipher">✕</button>
+      </div>
+      <p style="font-size:0.86rem; color:var(--muted); margin:0 0 10px;">
+        Below are the exact raw bytes stored on disk / cloud storage for this file. Notice there is <strong>zero <code>%PDF</code> header</strong> and <strong>zero readable text</strong>—without an authenticated user's unwrapped 256-bit Association Key, neither the hosting provider nor the platform administrator can read this document:
+      </p>
+      <div id="cipher-meta" style="font-size:0.82rem; margin-bottom:8px;"></div>
+      <pre class="cipher-dump" id="cipher-dump"></pre>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
