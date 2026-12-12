@@ -208,12 +208,24 @@ function buildClientZip(entries) {
 // WHITE-LABEL BRANDING (STORED STRICTLY IN BROWSER LOCALSTORAGE)
 // ============================================================================
 function getBranding() {
+  let base = { ...DEFAULT_BRANDING };
   try {
     const raw = localStorage.getItem(BRAND_STORAGE_KEY);
-    return raw ? { ...DEFAULT_BRANDING, ...JSON.parse(raw) } : { ...DEFAULT_BRANDING };
+    if (raw) base = { ...base, ...JSON.parse(raw) };
   } catch {
-    return { ...DEFAULT_BRANDING };
+    // ignore storage errors
   }
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("pm")) base.pmFirm = params.get("pm").slice(0, 120);
+    if (params.get("coa1")) base.coa1Name = params.get("coa1").slice(0, 140);
+    if (params.get("units1")) base.coa1Units = Math.max(25, Math.min(5000, Number(params.get("units1")) || 48));
+    if (params.get("coa2")) base.coa2Name = params.get("coa2").slice(0, 140);
+    if (params.get("units2")) base.coa2Units = Math.max(25, Math.min(5000, Number(params.get("units2")) || 84));
+  } catch {
+    // ignore URL parse errors
+  }
+  return base;
 }
 
 function applyBrandingToAssoc(assoc) {
