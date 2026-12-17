@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOP Attest for Confluence — Documentation, Zero-Egress Privacy Policy &amp; Support</title>
+  <meta name="description" content="Official documentation, Runs on Atlassian zero-egress privacy policy, and support portal for SOP Attest — ISO 27001 & SOC 2 Page Sign-Off for Confluence Cloud." />
+  <link rel="canonical" href="https://brunet-architecture.pages.dev/sop-attest" />
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #0f2942;
+      --ink: #0f172a;
+      --muted: #334155;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --ok-bg: #ecfdf5;
+      --ok-ink: #065f46;
+      --ok-border: #059669;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+    }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .skip-link:focus-visible {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      z-index: 100;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 0.7rem 1.1rem;
+      border-radius: 0.45rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    :where(a:any-link):focus-visible {
+      outline: 3px solid #0b57d0;
+      outline-offset: 3px;
+    }
+    header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 1rem 1.5rem;
+      border-bottom: 3px solid #059669;
+    }
+    .hdr-inner {
+      max-width: 64rem;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    header a { color: #ffffff; font-weight: 600; text-decoration: underline; }
+    nav[aria-label="Primary"] ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+    }
+    main { max-width: 64rem; margin: 0 auto; padding: 2.25rem 1.5rem 4rem; }
+    .badge {
+      display: inline-block;
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border: 1px solid var(--ok-border);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+    h1 { font-size: clamp(1.7rem, 2.8vw, 2.25rem); margin: 0.75rem 0; color: var(--ink); }
+    h2 { font-size: 1.35rem; color: var(--navy); margin: 2.25rem 0 0.65rem; border-bottom: 2px solid var(--border); padding-bottom: 0.3rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      margin-top: 1rem;
+    }
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+    <div class="hdr-inner">
+      <strong>SOP Attest for Confluence Cloud</strong>
+      <nav aria-label="Primary">
+        <ul role="list">
+          <li><a href="#docs">Quickstart Docs</a></li>
+          <li><a href="#security">Zero-Egress Security</a></li>
+          <li><a href="#privacy">Privacy Policy</a></li>
+          <li><a href="#support">Support &amp; SLA</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <span class="badge">Runs on Atlassian Forge · 100% Zero External Data Egress</span>
+    <h1 id="main-heading" tabindex="-1">SOP Attest — ISO 27001 &amp; SOC 2 Page Sign-Off &amp; Annual Review Radar</h1>
+    <p style="color:var(--muted); font-size:1.05rem;">
+      Version-locked Confluence Cloud page sign-offs, SHA-256 content-integrity digests, persistent reviewer quorums across page edits, periodic review expiration tracking, and 1-click 3-tab <code>.xlsx</code> auditor evidence exports—executed entirely inside your Atlassian Cloud boundary.
+    </p>
+
+    <section id="docs" aria-labelledby="docs-h">
+      <h2 id="docs-h">1. Quickstart User Guide</h2>
+      <div class="card">
+        <ol style="padding-inline-start:1.25rem; margin:0;">
+          <li style="margin-bottom:0.65rem;"><strong>Configure an SOP Page Policy:</strong> Open any Confluence page, click the <strong>SOP Attest</strong> byline item directly beneath the page title, open the <em>Policy &amp; Reviewers</em> tab, select your compliance framework (<code>ISO 27001</code>, <code>SOC 2</code>, <code>HIPAA</code>, <code>FDA 21 CFR Part 11</code>, or <code>Internal SOP</code>), choose your review cadence (<code>30 / 90 / 180 / 365 days</code>), set your quorum count, and assign named approvers or a Confluence approver group.</li>
+          <li style="margin-bottom:0.65rem;"><strong>Record Version-Locked Sign-Offs:</strong> Authorized approvers click <strong>Attest &amp; Approve</strong> in the byline panel. SOP Attest computes a canonical <code>SHA-256</code> digest of the Confluence page body at that exact page version and records the sign-off in the tamper-evident audit trail.</li>
+          <li style="margin-bottom:0.65rem;"><strong>Automatic Re-Approval When Edited (Reviewers Preserved):</strong> Whenever an approved page is edited to a new version, SOP Attest automatically shifts the live status to <code>Pending Re-Approval</code> while preserving both your assigned reviewers and the last approved version baseline for auditors.</li>
+          <li><strong>Export Auditor Evidence (<code>.xlsx</code> / <code>.csv</code>):</strong> Open <strong>SOP Compliance Register</strong> in your Confluence Space sidebar and click <strong>Download 3-Tab Auditor Evidence (.xlsx)</strong> to generate a complete Compliance Summary, SOP Register, and Cryptographic Sign-Off Ledger locally in your browser.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="security" aria-labelledby="sec-h">
+      <h2 id="sec-h">2. Security Architecture (Runs on Atlassian)</h2>
+      <div class="card">
+        <ul style="padding-inline-start:1.25rem; margin:0;">
+          <li style="margin-bottom:0.5rem;"><strong>Zero External Egress:</strong> SOP Attest declares <strong>zero</strong> external egress domains in its Forge manifest. No Confluence page text, titles, user names, or metadata are ever transmitted outside Atlassian's hosted cloud infrastructure.</li>
+          <li style="margin-bottom:0.5rem;"><strong>Native Data Residency:</strong> All policy configurations and sign-off ledgers are stored exclusively in Atlassian Forge Hosted Storage (<code>@forge/kvs</code>), automatically inheriting your host Confluence tenant's regional data residency and encryption at rest.</li>
+          <li><strong>In-Browser Workbook Export:</strong> The 3-tab OpenXML (<code>.xlsx</code>) and <code>.csv</code> auditor exports are assembled 100% locally in the user's browser memory with zero third-party API calls.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="privacy" aria-labelledby="priv-h">
+      <h2 id="priv-h">3. Privacy Policy &amp; Data Handling</h2>
+      <div class="card">
+        <p style="margin-top:0;"><strong>Effective Date:</strong> December 17, 2026</p>
+        <p><strong>Data Stored Inside Your Atlassian Tenant:</strong> SOP Attest stores Confluence page IDs, space IDs, page version numbers, cryptographic SHA-256 content hashes, assigned approver Atlassian <code>accountId</code> and display names, review cycle dates, and optional short attestation comments strictly inside Atlassian Forge Hosted Storage (<code>@forge/kvs</code>) scoped to your Atlassian Cloud installation.</p>
+        <p><strong>Zero Third-Party Sharing or External Storage:</strong> Brunet Enterprise IT &amp; Compliance Practice operates zero external databases for SOP Attest and does not collect, sell, or export customer Confluence content or personal data outside Atlassian's platform. If you contact our support desk directly via email, we use your contact details solely to resolve your support request.</p>
+        <p style="margin-bottom:0;"><strong>Data Deletion:</strong> Uninstalling SOP Attest from your Atlassian Cloud site purges its Forge app installation access in accordance with Atlassian Forge platform data-retention policies.</p>
+      </div>
+    </section>
+
+    <section id="support" aria-labelledby="sup-h">
+      <h2 id="sup-h">4. Support &amp; SLA</h2>
+      <div class="card">
+        <p style="margin-top:0;"><strong>Support Channel:</strong> Email <a href="mailto:michael.brunet@gmail.com?subject=SOP%20Attest%20Confluence%20Support">michael.brunet@gmail.com</a> or submit via <a href="/">brunet-architecture.pages.dev</a>.</p>
+        <p style="margin-bottom:0;"><strong>Business Hours &amp; Response Target:</strong> Monday–Friday, 8:00 AM – 5:00 PM US Central Time (Pensacola, FL). Initial response target within <strong>1 business day (24 business hours)</strong>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Michael Brunet · Enterprise IT &amp; Compliance Architecture · 600 Scenic Hwy, #223, Pensacola, FL 32503 · michael.brunet@gmail.com
+  </footer>
+</body>
+</html>
