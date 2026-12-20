@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReleaseGrid for Jira Cloud — Documentation, Zero-Egress Privacy Policy, Terms &amp; Support</title>
+  <meta name="description" content="Official documentation, Runs on Atlassian zero-egress privacy policy, terms of service, and support portal for ReleaseGrid: Multi-Project Release & Freeze Calendar for Jira Cloud." />
+  <link rel="canonical" href="https://michaelbrunet-bit.github.io/releasegrid/" />
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #0f2942;
+      --ink: #0f172a;
+      --muted: #334155;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --ok-bg: #ecfdf5;
+      --ok-ink: #065f46;
+      --ok-border: #059669;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+    }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .skip-link:focus-visible {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      z-index: 100;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 0.7rem 1.1rem;
+      border-radius: 0.45rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    :where(a:any-link):focus-visible {
+      outline: 3px solid #0b57d0;
+      outline-offset: 3px;
+    }
+    header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 1rem 1.5rem;
+      border-bottom: 3px solid #059669;
+    }
+    .hdr-inner {
+      max-width: 64rem;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    header a { color: #ffffff; font-weight: 600; text-decoration: underline; }
+    nav[aria-label="Primary"] ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+    }
+    main { max-width: 64rem; margin: 0 auto; padding: 2.25rem 1.5rem 4rem; }
+    .badge {
+      display: inline-block;
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border: 1px solid var(--ok-border);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+    h1 { font-size: clamp(1.7rem, 2.8vw, 2.25rem); margin: 0.75rem 0; color: var(--ink); }
+    h2 { font-size: 1.35rem; color: var(--navy); margin: 2.25rem 0 0.65rem; border-bottom: 2px solid var(--border); padding-bottom: 0.3rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      margin-top: 1rem;
+    }
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+    <div class="hdr-inner">
+      <strong>ReleaseGrid for Jira Cloud</strong>
+      <nav aria-label="Primary">
+        <ul role="list">
+          <li><a href="./docs.html">Quickstart Docs</a></li>
+          <li><a href="./privacy.html">Privacy Policy</a></li>
+          <li><a href="./terms.html">Terms of Service</a></li>
+          <li><a href="./support.html">Support &amp; SLA</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <span class="badge">Runs on Atlassian Forge · 100% Zero External Data Egress</span>
+    <h1 id="main-heading" tabindex="-1">ReleaseGrid — Multi-Project Issue, Release &amp; Change-Freeze Calendar for Jira Cloud</h1>
+    <p style="color:var(--muted); font-size:1.05rem;">
+      Unify cross-project Jira work items, custom Date/DateTime spans, Fix Version releases, team milestones, and IT Change-Freeze blackout conflict detection across Global Pages, Project Pages, and Jira Dashboard Gadgets—executed 100% inside Atlassian Forge with zero external data egress.
+    </p>
+
+    <section id="docs" aria-labelledby="docs-h">
+      <h2 id="docs-h">1. Quickstart User Guide</h2>
+      <div class="card">
+        <ol style="padding-inline-start:1.25rem; margin:0;">
+          <li style="margin-bottom:0.65rem;"><strong>Open ReleaseGrid in Jira:</strong> Launch <strong>Apps &rarr; ReleaseGrid Calendar</strong> for a portfolio-wide view, open <strong>Release &amp; Freeze Calendar</strong> inside any Jira Project sidebar, or add the <strong>ReleaseGrid — Multi-Project Calendar &amp; Freeze Radar</strong> gadget to any Jira Dashboard.</li>
+          <li style="margin-bottom:0.65rem;"><strong>Configure Projects, Custom Date Fields &amp; JQL:</strong> Click <strong>Calendar Settings</strong> to choose multiple Jira projects (or enter an optional custom JQL filter), map any standard or custom <code>Date</code> / <code>DateTime</code> Start and End fields, and save multiple named calendars.</li>
+          <li style="margin-bottom:0.65rem;"><strong>Add Change-Freeze Blackout Windows &amp; Team Events:</strong> Click <strong>+ Event / Freeze Window</strong> (or <code>+</code> on any calendar day) to define IT Change-Freeze blackout ranges, maintenance windows, holidays, or team milestones. ReleaseGrid automatically flags any overlapping open Jira work item or unreleased Fix Version with a <code>! FREEZE</code> conflict indicator.</li>
+          <li style="margin-bottom:0.65rem;"><strong>Drag-and-Drop or Keyboard Rescheduling:</strong> Drag any Jira issue chip onto a new target date in the Month Grid—or click/press Enter on the item to open the accessible reschedule modal—preserving multi-day durations automatically.</li>
+          <li><strong>Local <code>.ics</code> &amp; 3-Tab <code>.xlsx</code> CAB Exports:</strong> Click <strong>Export .ics</strong> for an RFC 5545 calendar snapshot (Outlook, Apple Calendar, Google Calendar) or <strong>Export 3-Tab .xlsx</strong> to download a Schedule Summary, Master Release Calendar, and CAB Freeze Audit workbook assembled locally in browser memory.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="security" aria-labelledby="sec-h">
+      <h2 id="sec-h">2. Security Architecture (Runs on Atlassian)</h2>
+      <div class="card">
+        <ul style="padding-inline-start:1.25rem; margin:0;">
+          <li style="margin-bottom:0.5rem;"><strong>Zero External Egress:</strong> ReleaseGrid declares <strong>zero</strong> external egress domains in its Forge manifest and uses least-privilege scopes (<code>read:jira-work</code>, <code>write:jira-work</code>, <code>read:jira-user</code>, <code>storage:app</code>—never requesting Jira admin or delete permissions).</li>
+          <li style="margin-bottom:0.5rem;"><strong>Native Data Residency:</strong> Named calendar configurations and custom operational/freeze window entries are stored exclusively in Atlassian Forge Hosted Storage (<code>@forge/kvs</code>), inheriting your Jira Cloud tenant's regional data residency and encryption at rest.</li>
+          <li><strong>Client-Side Exports Only:</strong> All RFC 5545 <code>.ics</code> and 3-tab OpenXML <code>.xlsx</code> files are built locally in the user's browser memory with zero external webhook servers.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="privacy" aria-labelledby="priv-h">
+      <h2 id="priv-h">3. Privacy Policy &amp; Data Handling</h2>
+      <div class="card">
+        <p style="margin-top:0;"><strong>Effective Date:</strong> December 19, 2026</p>
+        <p><strong>Zero Personal Data Stored Externally:</strong> Brunet Architecture operates zero external servers, databases, or analytics trackers for ReleaseGrid. Jira issues, versions, and assignee display names are queried live within your authenticated Jira Cloud session via Atlassian's Forge runtime and are never copied outside Atlassian's infrastructure.</p>
+        <p><strong>Metadata Stored in Forge Hosted Storage:</strong> ReleaseGrid stores named calendar filter configurations (project keys, JQL strings, selected custom date field IDs) and team/change-freeze event records (title, category, start/end dates, notes, and creator display name) exclusively inside Atlassian Forge Hosted Storage (<code>@forge/kvs</code>) scoped to your Atlassian Cloud site.</p>
+        <p style="margin-bottom:0;"><strong>Support Communications &amp; Uninstallation:</strong> If you email our support desk directly, your email address and message are used solely to resolve your inquiry. Uninstalling ReleaseGrid removes app access in accordance with Atlassian Forge platform data-retention policies.</p>
+      </div>
+    </section>
+
+    <section id="terms" aria-labelledby="terms-h">
+      <h2 id="terms-h">4. Terms of Service</h2>
+      <div class="card">
+        <p style="margin-top:0;">ReleaseGrid for Jira Cloud is licensed under the <strong>Atlassian Marketplace Standard End User License Agreement (EULA)</strong>. Subscriptions, trials, user-tier billing, renewals, and cancellations are managed directly through Atlassian Marketplace billing.</p>
+        <p style="margin-bottom:0;">The software is provided via the Atlassian Forge platform on an "as-available" cloud service basis without external data processing dependencies. Liability and warranty terms are governed by the Atlassian Marketplace Standard EULA.</p>
+      </div>
+    </section>
+
+    <section id="support" aria-labelledby="sup-h">
+      <h2 id="sup-h">5. Support &amp; SLA</h2>
+      <div class="card">
+        <p style="margin-top:0;"><strong>Support Email:</strong> <a href="mailto:michael.brunet@gmail.com?subject=ReleaseGrid%20Jira%20Calendar%20Support">michael.brunet@gmail.com</a></p>
+        <p style="margin-bottom:0;"><strong>Support Hours &amp; Response Target:</strong> Monday–Friday, 8:00 AM – 5:00 PM US Central Time (Pensacola, FL). Initial response target within <strong>1 business day (24 business hours)</strong>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Brunet Architecture (Michael Brunet) · 600 Scenic Hwy, #223, Pensacola, FL 32503 · michael.brunet@gmail.com
+  </footer>
+</body>
+</html>
