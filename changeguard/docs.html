@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Documentation — ChangeGuard for monday.com</title>
+<style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;line-height:1.65;color:#181b34;background:#f6f7fb}nav{display:flex;flex-wrap:wrap;gap:14px;padding-bottom:14px;border-bottom:1px solid #d0d4e4;margin-bottom:24px}nav a{color:#0073ea;text-decoration:none;font-weight:600}.card{background:#fff;border:1px solid #d0d4e4;border-radius:10px;padding:24px;margin-bottom:18px}code{background:#eceef7;padding:2px 6px;border-radius:4px}</style>
+</head><body>
+<nav><strong>ChangeGuard</strong><a href="./index.html">Overview</a><a href="./docs.html">Docs</a><a href="./security.html">Security Shield</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./support.html">Support</a></nav>
+<div class="card"><h1>ChangeGuard Documentation</h1>
+<h2>1. Supported Board Columns</h2>
+<p>ChangeGuard reads standard <code>Date</code>, <code>Timeline</code>, <code>Status</code>, <code>Risk Level</code>, <code>Environment</code>, and <code>People/Owner</code> columns via least-privilege <code>boards:read</code> scope. No custom board schema mutations are required.</p>
+<h2>2. Change-Freeze Conflict Math</h2>
+<p>All dates are parsed as location-agnostic ISO 8601 <code>YYYY-MM-DD</code> PlainDates to prevent UTC midnight off-by-one shifts. Any non-completed item (excluding Done/Completed/Deployed/Closed/Cancelled) overlapping an active <code>CHANGE_FREEZE</code> window is flagged with <code>! FREEZE</code>.</p>
+<h2>3. SHA-256 CAB Quorum &amp; Drift Lock</h2>
+<p>Every governed item computes a canonical WebCrypto <code>SHA-256</code> digest over <code>{ itemId, title, startDate, endDate, riskLevel, environment }</code>. When a board member edits a governed field after CAB quorum approval, ChangeGuard automatically transitions status to <code>PENDING_REAPPROVAL</code> while preserving assigned CAB reviewers and the previous approved baseline inside an append-only audit ledger.</p>
+<h2>4. Client-Side Evidence Exports</h2>
+<p>Team Flat and Enterprise CAB plans export RFC 5545 <code>.ics</code> snapshots and 3-tab OpenXML <code>.xlsx</code> workbooks (<em>Executive Summary</em>, <em>Master Change Schedule</em>, <em>SHA256 CAB Sign-Off Ledger</em>) strictly inside browser memory.</p>
+<p><em>Scope Note:</em> ChangeGuard supports IT Change Management (ITGC / SOC 2 / ISO 27001 evidence workflows). It is not marketed as an FDA 21 CFR Part 11 closed-system validated EQMS.</p></div>
+</body></html>
