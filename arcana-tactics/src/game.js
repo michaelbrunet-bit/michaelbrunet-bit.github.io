@@ -778,9 +778,10 @@ class ArcanaTacticsGame {
 
     const effectiveIntentDmg =
       this.enemyWeakened > 0 ? Math.floor(this.enemy.nextDmg * 0.65) : this.enemy.nextDmg;
-    document.getElementById("enemy-intent").textContent =
-      `⚔️ Imminent Omen: Strikes for ${effectiveIntentDmg} DMG when your turn ends (Astral Mana: ${this.mana}/${this.maxMana})` +
-      (this.enemyWeakened > 0 ? ` (Weakened ${this.enemyWeakened}t)` : "");
+    document.getElementById("enemy-intent").textContent = this.campaignCompleted
+      ? "🏆 Final Guardian Vanquished — Enter the Divination Sanctum above or click Replay Boss Battle."
+      : `⚔️ Imminent Omen: Strikes for ${effectiveIntentDmg} DMG when your turn ends (Astral Mana: ${this.mana}/${this.maxMana})` +
+        (this.enemyWeakened > 0 ? ` (Weakened ${this.enemyWeakened}t)` : "");
 
     document.getElementById("draw-pile-count").textContent = `${this.drawPile.length}`;
     document.getElementById("discard-pile-count").textContent = `${this.discardPile.length}`;
@@ -789,6 +790,10 @@ class ArcanaTacticsGame {
     const handEl = document.getElementById("hand-container");
     if (!handEl) return;
     handEl.innerHTML = "";
+
+    if (this.campaignCompleted) {
+      return;
+    }
 
     if (!this.hand || this.hand.length === 0) {
       this.drawCards(4);
@@ -858,6 +863,7 @@ class ArcanaTacticsGame {
   }
 
   playCard(index) {
+    if (this.campaignCompleted || !this.enemy || this.enemy.hp <= 0) return;
     const card = this.hand[index];
     if (!card) return;
 
@@ -872,7 +878,14 @@ class ArcanaTacticsGame {
     }
 
     const cardCost = card.cost || 1;
-    this.mana = Math.max(0, this.mana - cardCost);
+    if (cardCost > this.mana) {
+      this.logCombat(
+        `⚠️ Need ${cardCost} Astral Mana (⚡) to invoke ${card.name} (have ${this.mana}⚡ — play a lower-cost card or click Pass Turn).`
+      );
+      this.renderQuestsView();
+      return;
+    }
+    this.mana -= cardCost;
     const mode = card.isReversed ? card.reversed : card.upright;
     const profile = this.getDeckCoverProfile();
 
@@ -950,8 +963,9 @@ class ArcanaTacticsGame {
       return;
     }
 
-    // If Astral Mana is depleted or no cards remain in hand, resolve the turn; otherwise let player continue playing cards!
-    if (this.mana <= 0 || this.hand.length === 0) {
+    // If Astral Mana is depleted, hand is empty, or no remaining card is affordable, resolve the turn; otherwise let player continue playing cards!
+    const hasPlayableCard = this.hand.some((c) => (c.cost || 1) <= this.mana);
+    if (this.mana <= 0 || this.hand.length === 0 || !hasPlayableCard) {
       this.endTurn();
     } else {
       this.saveState();
@@ -960,6 +974,7 @@ class ArcanaTacticsGame {
   }
 
   endTurn() {
+    if (this.campaignCompleted || !this.enemy || this.enemy.hp <= 0) return;
     let incoming = this.enemy.nextDmg;
     if (this.enemyWeakened > 0) {
       incoming = Math.floor(incoming * 0.65);
@@ -1034,7 +1049,9 @@ class ArcanaTacticsGame {
       this.unlockedCardIds.sort((a, b) => a - b);
       this.campaignCompleted = true;
       this.readingUnlocked = true;
-      this.prepareCurrentQuest(true);
+      this.enemy.hp = 0;
+      this.playerBlock = 0;
+      this.hand = [];
       this.logCombat(
         `🔮 GRAND ASCENSION! Quest IV Finale Completed! All 22 Major Arcana & the TAROT CARD READING SANCTUM (Tab 4) are now UNLOCKED!`
       );
